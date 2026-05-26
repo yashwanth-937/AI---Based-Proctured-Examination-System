@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Admin Dashboard</h1>
+
+<div class="dashboard-buttons">
+
+<button onclick="showCreate()">Create Exam</button>
+<button onclick="loadResults()">Load Results</button>
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<br><br>
+
+<div id="examForm" style="display:none">
+
+<h2>Create Exam</h2>
+
+<input id="title" placeholder="Exam Title"><br><br>
+<input id="code" placeholder="Exam Code"><br><br>
+
+<h3>Cheating Detection Settings</h3>
+
+<div class="settings">
+
+<label>
+<input type="checkbox" id="multiplePersons"> Detect Multiple Persons
+</label><br>
+
+<label>
+<input type="checkbox" id="phoneDetection"> Detect Mobile Phone
+</label><br>
+
+<label>
+<input type="checkbox" id="headTilt"> Detect Head Tilt
+</label><br>
+
+<label>
+<input type="checkbox" id="tabSwitch"> Detect Tab Switch
+</label>
+
+</div>
+
+<h3>Questions</h3>
+
+<div id="questionsContainer"></div>
+
+<button onclick="addQuestion()">Add Question</button>
+
+<br><br>
+
+<button onclick="saveExam()">Save Exam</button>
+
+</div>
+
+<br><br>
+
+<div id="results"></div>
+
+<script>
+
+let questions = []
+
+function showCreate(){
+
+document.getElementById("examForm").style.display = "block"
+
+}
+
+function addQuestion(){
+
+const container = document.getElementById("questionsContainer")
+
+const index = questions.length
+
+const div = document.createElement("div")
+
+div.innerHTML = `
+<h4>Question ${index+1}</h4>
+
+<input id="q${index}" placeholder="Question"><br>
+
+<input id="q${index}o1" placeholder="Option 1"><br>
+<input id="q${index}o2" placeholder="Option 2"><br>
+<input id="q${index}o3" placeholder="Option 3"><br>
+<input id="q${index}o4" placeholder="Option 4"><br>
+
+<input id="q${index}c" placeholder="Correct Answer"><br><br>
+`
+
+container.appendChild(div)
+
+questions.push(index)
+
+}
+
+async function saveExam(){
+
+const title = document.getElementById("title").value
+const code = document.getElementById("code").value
+
+let questionData = []
+
+for(let i=0;i<questions.length;i++){
+
+questionData.push({
+
+question:document.getElementById(`q${i}`).value,
+option1:document.getElementById(`q${i}o1`).value,
+option2:document.getElementById(`q${i}o2`).value,
+option3:document.getElementById(`q${i}o3`).value,
+option4:document.getElementById(`q${i}o4`).value,
+correct:document.getElementById(`q${i}c`).value
+
+})
+
+}
+
+const settings = {
+
+multiplePersons:document.getElementById("multiplePersons").checked,
+phoneDetection:document.getElementById("phoneDetection").checked,
+headTilt:document.getElementById("headTilt").checked,
+tabSwitch:document.getElementById("tabSwitch").checked
+
+}
+
+await fetch("/api/exam/create",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+title:title,
+code:code,
+questions:questionData,
+settings:settings
+
+})
+
+})
+
+alert("Exam Created Successfully")
+
+}
+
+async function loadResults(){
+
+const res = await fetch("/api/result")
+
+const data = await res.json()
+
+const container = document.getElementById("results")
+
+container.innerHTML = "<h2>Results</h2>"
+
+data.forEach(r=>{
+
+container.innerHTML += `
+<div style="border:1px solid black;margin:10px;padding:10px">
+
+<b>Student:</b> ${r.studentEmail} <br>
+<b>Exam Code:</b> ${r.examCode} <br>
+<b>Score:</b> ${r.score} <br>
+
+<b>Cheating Logs:</b>
+
+<ul>
+${r.cheatingLogs.map(log=>`<li>${log}</li>`).join("")}
+</ul>
+
+</div>
+`
+
+})
+
+}
+
+function logout(){
+
+window.location = "login.html"
+
+}
+
+</script>
+
+</body>
+
+</html>

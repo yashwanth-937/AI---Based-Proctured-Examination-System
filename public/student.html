@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Enter Exam Code</h2>
+
+<input id="code" placeholder="Exam Code"><br>
+
+<button onclick="startExam()">Start Exam</button>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+
+function startExam(){
+
+const code = document.getElementById("code").value
+
+if(code===""){
+alert("Please enter exam code")
+return
+}
+
+window.location.href = "exam.html?code=" + code
+
+}
+
+function logout(){
+
+window.location.href = "login.html"
+
+}
+
+</script>
+
+</body>
+</html>

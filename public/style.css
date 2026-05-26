@@ -1,0 +1,116 @@
+body{
+font-family: Arial, Helvetica, sans-serif;
+background: linear-gradient(135deg,#e3f2fd,#bbdefb);
+margin:0;
+padding:0;
+text-align:center;
+}
+
+/* Titles */
+
+h1,h2,h3{
+color:#0d47a1;
+margin-top:20px;
+}
+
+/* Buttons */
+
+button{
+padding:12px 25px;
+margin:10px;
+font-size:16px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background: linear-gradient(45deg,#1e88e5,#42a5f5);
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+background: linear-gradient(45deg,#1565c0,#1e88e5);
+transform:scale(1.05);
+}
+
+/* Inputs */
+
+input{
+padding:12px;
+margin:10px;
+width:260px;
+border-radius:6px;
+border:1px solid #90caf9;
+font-size:15px;
+}
+
+/* Dashboard buttons container */
+
+.dashboard-buttons{
+margin-top:20px;
+}
+
+.dashboard-buttons button{
+font-size:18px;
+padding:15px 35px;
+}
+
+/* Card blocks */
+
+.card{
+background:white;
+width:400px;
+margin:20px auto;
+padding:25px;
+border-radius:10px;
+box-shadow:0px 5px 15px rgba(0,0,0,0.15);
+}
+
+/* Results */
+
+.result-card{
+background:white;
+width:80%;
+margin:15px auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0px 3px 10px rgba(0,0,0,0.1);
+text-align:left;
+}
+
+/* Questions */
+
+#questions{
+width:600px;
+margin:auto;
+text-align:left;
+}
+
+/* Webcam */
+
+#cameraBox{
+margin:20px;
+}
+
+video{
+border-radius:10px;
+border:3px solid #42a5f5;
+}
+
+/* Checkboxes alignment */
+
+.settings{
+text-align:left;
+width:300px;
+margin:auto;
+}
+
+/* Result box after exam */
+
+#resultBox{
+width:400px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0px 3px 10px rgba(0,0,0,0.1);
+}
