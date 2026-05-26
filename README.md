@@ -77,22 +77,6 @@ ai-proctored-exam
 
 ---
 
-## 📸 Project Screenshots
-
-### 🔑 Login Page
-_Add screenshot here_
-
-### 👨‍🏫 Admin Dashboard
-_Add screenshot here_
-
-### 📝 Student Exam Page
-_Add screenshot here_
-
-### 📊 Results Dashboard
-_Add screenshot here_
-
----
-
 ## 👨‍💻 Developed By
 
 **Yashwanth Kumar**
